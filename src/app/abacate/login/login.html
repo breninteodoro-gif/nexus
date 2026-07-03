@@ -1,0 +1,97 @@
+<body>
+
+    <div class="login-pagina">
+
+        <div class="login-painel-esquerdo fundo-pontos">
+
+            <a href="#" class="logo">Nexus</a>
+
+            <div class="conteudo-esquerdo">
+
+                <div class="linha-acento"></div>
+
+                <h2 class="login-frase">
+                    Compre.<br>
+                    Explore.<br>
+                    <span>Conecte-se.</span>
+                </h2>
+
+                <p class="descricao">
+                    Tecnologia premium para quem busca inovação,
+                    desempenho e confiança.
+                </p>
+
+            </div>
+
+            <p class="login-rodape-painel">
+                Sua loja de tecnologia premium • 2026
+            </p>
+
+        </div>
+
+        <div class="login-painel-direito  ">
+
+            <div class="login-form-card">
+
+                <h1 class="login-titulo">
+                    Acesse sua conta
+                </h1>
+
+                <p class="login-subtitulo">
+                    Faça login para acompanhar pedidos, favoritos e ofertas exclusivas.
+                </p>
+
+                <form class="login-form" [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+
+                    <div class="campo-grupo">
+                        <label class="campo-label">
+                            E-mail
+                        </label>
+
+                        <input
+                        class="campo-input"
+                         type="email"
+                           id="email"
+                          placeholder="seu@email.com"
+                           required
+                          formControlName="email">
+                    </div>
+
+                    <div class="campo-grupo">
+                        <label class="campo-label">
+                            Senha
+                        </label>
+
+                        <input
+                            class="campo-input"
+                            type="password"
+                            id="password"
+                            placeholder="••••••••"
+                            required
+                            formControlName="password">
+                    </div>
+
+                    <button
+                       class="login-btn-submit"
+                       type="button"
+                       (click)="onSubmit()">
+                      Entrar
+                    </button>
+
+                </form>
+
+                <p class="login-cadastro-link">
+                    Ainda não possui uma conta?
+                    <a routerLink="/cadastro">
+                        Criar conta grátis
+                    </a>
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+

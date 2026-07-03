@@ -1,0 +1,273 @@
+:root{
+
+    /* Cores */
+
+    --cor-principal: #0a0a0a;
+    --cor-secundaria: #c9a84c;
+    --cor-terciaria: #2e2e2e;
+
+    --cor-texto: #ffffff;
+    --cor-texto2: #a0a0a0;
+
+    --cor-borda: #4a4a4a;
+    --cor-borda-escuro: #1f1f1f;
+
+    /* Fontes */
+
+    --fonte-titulo: Georgia, serif;
+    --fonte-corpo: Arial, sans-serif;
+}
+
+/* Reset */
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    font-family: var(--fonte-corpo);
+    background-color: var(--cor-principal);
+}
+
+/* Página */
+
+.login-pagina{
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+/* Painel Esquerdo */
+
+.login-painel-esquerdo{
+    background-color: var(--cor-principal);
+    padding: 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+}
+
+.logo{
+    font-size: 64px;
+    font-weight: 800;
+    color: var(--cor-secundaria);
+    text-decoration: none;
+    font-family: var(--fonte-titulo);
+}
+
+.conteudo-esquerdo{
+    max-width: 500px;
+}
+
+.linha-acento{
+    width: 230px;
+    height: 4px;
+    border-radius: 20px;
+
+    background: linear-gradient(
+        to right,
+        var(--cor-secundaria),
+        transparent
+    );
+
+    margin-bottom: 25px;
+}
+
+.login-frase{
+    font-size: 64px;
+    line-height: 1.1;
+    color: var(--cor-texto);
+    font-family: var(--fonte-titulo);
+}
+
+.login-frase span{
+    color: var(--cor-secundaria);
+}
+
+.descricao{
+    margin-top: 25px;
+    color: var(--cor-texto2);
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+.login-rodape-painel{
+    color: var(--cor-texto2);
+    font-size: 14px;
+}
+
+/* Fundo Pontilhado */
+
+.fundo-pontos::before{
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background:
+    radial-gradient(
+        rgba(255,255,255,.08) 1px,
+        transparent 1px
+    );
+
+    background-size: 6px 6px;
+
+    pointer-events: none;
+}
+
+/* Painel Direito */
+
+.login-painel-direito{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--cor-principal);
+    padding: 40px;
+}
+
+/* Card */
+
+.login-form-card{
+
+    width: 100%;
+    max-width: 500px;
+
+    background-color: var(--cor-terciaria);
+
+    border: 1px solid var(--cor-borda-escuro);
+
+    border-radius: 24px;
+
+    padding: 40px;
+
+    box-shadow:
+    0 0 25px rgba(201,168,76,.12);
+}
+
+.login-titulo{
+    color: var(--cor-texto);
+    font-size: 36px;
+    margin-bottom: 10px;
+    font-family: var(--fonte-titulo);
+}
+
+.login-subtitulo{
+    color: var(--cor-texto2);
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+/* Form */
+
+.login-form{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.campo-grupo{
+    display: flex;
+    flex-direction: column;
+}
+
+.campo-label{
+    color: var(--cor-texto);
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.campo-input{
+
+    width: 100%;
+
+    padding: 14px 18px;
+
+    border-radius: 10px;
+
+    border: 1px solid var(--cor-borda);
+
+    background-color: var(--cor-principal);
+
+    color: var(--cor-texto);
+
+    outline: none;
+
+    transition: .3s;
+}
+
+.campo-input::placeholder{
+    color: var(--cor-texto2);
+}
+
+.campo-input:focus{
+
+    border-color: var(--cor-secundaria);
+
+    box-shadow:
+    0 0 15px rgba(201,168,76,.25);
+}
+
+/* Botão */
+
+.login-btn-submit{
+
+    margin-top: 10px;
+
+    padding: 14px;
+
+    border: none;
+
+    border-radius: 10px;
+
+    background-color: var(--cor-secundaria);
+
+    color: #000;
+
+    font-size: 15px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: .3s;
+}
+
+.login-btn-submit:hover{
+
+    transform: translateY(-3px);
+
+    box-shadow:
+    0 0 20px rgba(201,168,76,.4);
+}
+
+/* Cadastro */
+
+.login-cadastro-link{
+
+    margin-top: 25px;
+
+    text-align: center;
+
+    color: var(--cor-texto2);
+
+    font-size: 14px;
+}
+
+.login-cadastro-link a{
+
+    color: var(--cor-secundaria);
+
+    text-decoration: none;
+
+    font-weight: 600;
+}
+
+.login-cadastro-link a:hover{
+    opacity: .8;
+}
+
+

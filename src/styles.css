@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+:root{
+    /* Cores */
+    
+    --cor-principal: #0a0a0a;
+    --cor-secundaria:#c9a84c;
+    --cor-terciaria: #2e2e2e; 
+    --cor-texto: #fff; 
+    --cor-texto2: #a0a0a0; 
+    --cor-borda: #bebebe; 
+    --cor-borda-escuro: #2b2b2b; 
+    --cor-sucesso: #22c55e; 
+    --cor-erro: #ef4444; 
+    --cor-aviso: #f59e0b; 
+ 
+    /* Fontes */ 
+ 
+    --fonte-titulo: serif; 
+    --fonte-corpo: sans-serif; 
+ 
+ 
+} 
+ 
+*{ 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+} 
+ 
+ 
+body { 
+    background-color: var(--cor-principal); 
+     
+} 
+ 
+ul {
+    list-style: none; /* Remove as bolinhas pretas das listas */
+  }
+ 
+ 
+a{ 
+    text-decoration: none; 
+    color: inherit; 
+} 
+ 

@@ -1,0 +1,17 @@
+.artigos-grid-container{
+    padding: 48px 60px;
+}
+
+.artigos-grid-titulo{
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--cor-cinza);
+    margin-bottom: 28px;
+}
+
+.artigos-grid{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}

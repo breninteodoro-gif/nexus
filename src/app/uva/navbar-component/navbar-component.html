@@ -1,0 +1,91 @@
+<div class="artigos-controles">
+
+    <!-- TOPO -->
+
+    <div class="topo-barra">
+
+        <div class="logo">
+            <a routerLink="/inicio">Nexus</a>
+        </div>
+
+        <ul class="menu-nav">
+
+            
+            <li>
+                <a class="nav-link" routerLink="/inicio" routerLinkActive="ativo">
+                    Início
+                </a>
+            </li>
+
+            <li>
+                <a class="nav-link" routerLink="/cadastro" routerLinkActive="ativo">
+                    Cadastro
+                </a>
+            </li>
+
+            <li>
+                <a class="nav-link" routerLink="/login" routerLinkActive="ativo">
+                    Login
+                </a>
+            </li>
+            
+            <li><button class="btn-usuario" routerLink="/login">
+                    <img class="usuario-img" src="iconeusuario.png" alt=""></button></li>
+                    @if (authService.isLoggedIn()) {
+                        <li><a routerLink="/admin/dashboard" class="nav-link">Dashboard</a></li>
+                    }
+                    @if (authService.isLoggedIn()) {
+                        <button type="button" class="btn-sair" (click)="authService.logout()">Sair</button>
+                        } @else {
+                        <a routerLink="/login" class="btn-sair">Sair</a>
+                        }
+        </ul>
+
+    </div>
+
+    <!-- BUSCA -->
+
+    <div class="busca-container">
+
+        <span class="busca-icone">
+            🔎
+        </span>
+
+        <input
+            class="busca-input"
+            type="text"
+            placeholder="Buscar produtos...">
+
+    </div>
+
+    <!-- FILTROS -->
+
+    <div class="filtros">
+
+        <button class="filtro-bnt ativo">
+            Todos
+        </button>
+
+        <button class="filtro-bnt">
+            Smartphones
+        </button>
+
+        <button class="filtro-bnt">
+            Notebooks
+        </button>
+
+        <button class="filtro-bnt">
+            Áudio
+        </button>
+
+        <button class="filtro-bnt">
+            TVs
+        </button>
+
+        <button class="filtro-bnt">
+            Outros
+        </button>
+
+    </div>
+
+</div>

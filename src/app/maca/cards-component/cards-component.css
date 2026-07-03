@@ -1,0 +1,121 @@
+
+
+/* card de artigo */
+
+.artigos-card{
+    background-color: var(--cor-terciaria);
+    border: 1px solid var(--cor-borda-escuro);
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: all .5 ease;
+    padding: 10px;
+    margin: 0;
+}
+.artigos-card:hover{
+    box-shadow: 2px 2px 10px 2px var(--cor-secundaria);
+    transform: translateY(-5px);
+}
+
+.artigos-card-imagem{
+    height: 180px;
+    background-color: #fff;
+    overflow: hidden;
+    position: relative;
+}
+
+.artigos-card-imagem img{
+    width:100%;
+    height: 100%;
+    object-fit: contain;
+    transition: all .5 ease ;
+    aspect-ratio: 1 /1 ;
+    
+}
+.artigos-card:hover .artigo-card-imagem img{
+    transform: scale(1.05);
+}
+
+.artigos-card-corpo{
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+    
+}
+
+.artigos-card-titulo{
+    font-family: var(--fonte-titulo);
+    font-size: 20px;
+    line-height: 1.35;
+    color: var(--cor-texto);
+    transition: all .5 ease;
+}
+
+.artigos-card:hover .artigos-card-titulo{
+    color: var(--cor-secundaria);
+}
+
+.artigos-card-texto{
+    font-size: 14px;
+    line-height: 1.7;
+    columns: var(--cor-texto2);
+    flex: 1;
+}
+
+.artigos-card-rodape{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 8px;
+    padding-top: 16px;
+    border-top: 1px solid var(--cor-borda);
+}
+
+
+
+.artigos-card-link{
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--cor-secundaria);
+}
+
+/* clamp de texto */
+.texto-3-linhas{
+    color: var(--cor-texto2);
+    line-height: 1.7;
+
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+
+    overflow: hidden;
+    max-height: calc(1.7em * 3);
+}
+
+.badge{
+    display:inline-block; 
+    padding: 4px 12px;
+    border-radius: 100px;
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    width: fit-content;
+ }
+ 
+ .badge-dourado{
+     background-color: var(--cor-secundaria);
+     color: black;
+ }
+
+ .artigos-card-img img{
+    width:100%;
+    height: 100%;
+    object-fit: contain;
+    transition: all .5 ease ;
+    aspect-ratio: 1 /1 ;
+
+}
