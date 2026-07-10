@@ -17,6 +17,7 @@
                 </a>
             </li>
 
+            
             <li>
                 <a class="nav-link" routerLink="/cadastro" routerLinkActive="ativo">
                     Cadastro
@@ -28,7 +29,7 @@
                     Login
                 </a>
             </li>
-            
+        
             <li><button class="btn-usuario" routerLink="/login">
                     <img class="usuario-img" src="iconeusuario.png" alt=""></button></li>
                     @if (authService.isLoggedIn()) {
@@ -36,9 +37,7 @@
                     }
                     @if (authService.isLoggedIn()) {
                         <button type="button" class="btn-sair" (click)="authService.logout()">Sair</button>
-                        } @else {
-                        <a routerLink="/login" class="btn-sair">Sair</a>
-                        }
+                        } 
         </ul>
 
     </div>

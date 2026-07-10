@@ -2,7 +2,7 @@
   import { RouterOutlet } from '@angular/router';
   import { NavbarComponent } from "./uva/navbar-component/navbar-component";
   import { FooterComponent } from "./manga/footer-component/footer-component";
-
+  
   @Component({
     selector: 'app-root',
     imports: [RouterOutlet, NavbarComponent, FooterComponent],

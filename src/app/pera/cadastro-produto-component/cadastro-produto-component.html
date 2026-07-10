@@ -1,0 +1,176 @@
+<div class="dashboard-pagina">
+
+  <main class="dashboard-conteudo">
+
+    <div class="form-header">
+      <h1 class="dashboard-titulo-pagina">Novo Produto</h1>
+      <p class="dashboard-subtitulo">
+        Cadastre um novo produto eletrônico no estoque da loja.
+      </p>
+    </div>
+
+    <div class="form-container animar-subir">
+
+      <form
+        class="produto-form"
+        [formGroup]="produtoForm"
+        (ngSubmit)="onSubmit()">
+
+        <!-- Nome e Marca -->
+        <div class="form-row-2">
+
+          <div class="campo-grupo">
+            <label class="campo-label">Nome do Produto</label>
+            <input
+              class="campo-input"
+              type="text"
+              formControlName="name"
+              placeholder="Ex: Galaxy S25 Ultra">
+          </div>
+
+          <div class="campo-grupo">
+            <label class="campo-label">Marca</label>
+            <input
+              class="campo-input"
+              type="text"
+              formControlName="brand"
+              placeholder="Ex: Samsung">
+          </div>
+
+        </div>
+
+        <!-- Categoria / Preço / Estoque -->
+        <div class="form-row-3">
+
+          <div class="campo-grupo">
+            <label class="campo-label">Categoria</label>
+
+            <select
+              class="campo-input"
+              formControlName="categoryId">
+
+              <option [ngValue]="null">Selecione...</option>
+
+              <option [value]="1">Smartphones</option>
+              <option [value]="2">Notebooks</option>
+              <option [value]="3">Áudio</option>
+              <option [value]="4">TVs</option>
+              <option [value]="5">Acessórios</option>
+
+            </select>
+
+          </div>
+
+          <div class="campo-grupo">
+            <label class="campo-label">Preço (R$)</label>
+
+            <input
+              class="campo-input"
+              type="number"
+              step="0.01"
+              min="0"
+              formControlName="price"
+              placeholder="1499.90">
+          </div>
+
+          <div class="campo-grupo">
+            <label class="campo-label">Quantidade em Estoque</label>
+
+            <input
+              class="campo-input"
+              type="number"
+              min="0"
+              formControlName="stockQuantity"
+              placeholder="10">
+          </div>
+
+        </div>
+
+        <!-- Estoque Baixo / SKU -->
+        <div class="form-row-2">
+
+          <div class="campo-grupo">
+            <label class="campo-label">
+              Limite de Estoque Baixo
+            </label>
+
+            <input
+              class="campo-input"
+              type="number"
+              min="0"
+              formControlName="lowStockThreshold"
+              placeholder="5">
+          </div>
+
+          <div class="campo-grupo">
+            <label class="campo-label">
+              SKU
+            </label>
+
+            <input
+              class="campo-input"
+              type="text"
+              formControlName="sku"
+              placeholder="SKU-001">
+          </div>
+
+        </div>
+
+        <!-- Descrição -->
+        <div class="campo-grupo">
+
+          <label class="campo-label">
+            Descrição
+          </label>
+
+          <textarea
+            class="campo-input"
+            rows="5"
+            formControlName="description"
+            placeholder="Descreva o produto...">
+          </textarea>
+
+        </div>
+
+        <!-- Imagem -->
+        <div class="campo-grupo">
+
+          <label class="campo-label">
+            Imagem do Produto
+          </label>
+
+          <input
+            class="campo-input"
+            type="file"
+            accept=".jpg,.jpeg,.png,.webp"
+            (change)="onImagemSelecionada($event)">
+
+        </div>
+
+        <!-- Botões -->
+        <div class="form-botoes">
+
+          <a
+            routerLink="/admin/dashboard"
+            class="btn-secundario">
+            Cancelar
+          </a>
+
+          <button
+            class="btn-primario"
+            type="submit">
+
+            Cadastrar Produto
+            <i class="fas fa-plus"></i>
+
+          </button>
+
+        </div>
+
+      </form>
+
+    </div>
+
+  </main>
+
+</div>

@@ -13,13 +13,13 @@ export class ArtigoFormComponent {
   artigoService = inject(ArtigoService)
   imagemSelecionada: File | null = null
   artigoForm = new FormGroup({
-    produto : new FormGroup("", [Validators.required]),
-    titulo : new FormControl("", [Validators.required]),
+    produto : new FormControl("", [Validators.required]),
+    marca : new FormControl("", [Validators.required]),
     descricao : new FormControl("", [Validators.required]),
     categoria : new FormControl("", [Validators.required]), 
-    tempo_leitura : new FormControl("", [Validators.required]),
+    quantidade_estoque : new FormControl("", [Validators.required]),
     preco : new FormControl("", [Validators.required]),
-    data_publicacao : new FormControl("", [Validators.required])
+    limite_estoque_baixo : new FormControl("", [Validators.required])
   })
   onFileChange(event:Event){
     const input = event.target as HTMLInputElement;
@@ -30,7 +30,7 @@ export class ArtigoFormComponent {
     const formData = new FormData();
     const values = this.artigoForm.value;
 
-    formData.append('titulo', String(values.titulo))
+    formData.append('marca', String(values.marca))
 
     Object.entries(values).forEach(([key, value]) =>{
       formData.append(key, String(value))
@@ -46,5 +46,6 @@ export class ArtigoFormComponent {
     })
 
   }
+  
 
 }

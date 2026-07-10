@@ -11,8 +11,4 @@ import { AuthService } from '../../core/services/auth.service';
 export class NavbarComponent {
 
   authService = inject(AuthService)
-
-
-
-
 }
