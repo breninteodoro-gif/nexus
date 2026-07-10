@@ -1,1 +1,21 @@
-<p>recuperar-senha-component works!</p>
+
+    <div class="container">
+
+        <h2>Esqueceu sua senha?</h2>
+    
+        <p>
+            Digite seu e-mail para receber um link de recuperação.
+        </p>
+    
+        <input
+            type="email"
+            placeholder="Digite seu e-mail"
+            [(ngModel)]="email"
+        >
+    
+        <button (click)="recuperarSenha()" routerLink="/inicio">
+            Enviar
+        </button>
+    
+    </div>
+

@@ -38,7 +38,7 @@
                         Produtos
                     </a>
                 </li>
-
+            @if(!authService.isLoggedIn()){
                 <li>
                     <a routerLink="/login" class="footer-link">
                         Login
@@ -50,7 +50,7 @@
                         Cadastro
                     </a>
                 </li>
-
+            } 
             </ul>
 
         </div>

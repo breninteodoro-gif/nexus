@@ -1,11 +1,6 @@
-import { Component, inject } from '@angular/core';
-import {
-  FormControl,
-  FormGroup,
-  ReactiveFormsModule,
-  Validators
-} from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
+import { Component, inject, OnInit } from '@angular/core';
+import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { ArtigoService } from '../../core/services/artigo.service';
 import { ProdutoService } from '../../core/services/produto.service';
 
@@ -16,11 +11,15 @@ import { ProdutoService } from '../../core/services/produto.service';
   templateUrl: './cadastro-produto-component.html',
   styleUrl: './cadastro-produto-component.css'
 })
-export class CadastroProdutoComponent {
+export class CadastroProdutoComponent  {
 
   private router = inject(Router);
 
   produtoService = inject(ProdutoService);
+
+  private route = inject(ActivatedRoute);
+
+  produtoId: number | null = null;
 
   imagemSelecionada: File | null = null;
 
@@ -81,26 +80,94 @@ export class CadastroProdutoComponent {
       formData.append('image', this.imagemSelecionada);
     }
 
-    this.produtoService.cadastrar(formData).subscribe({
+    if (this.produtoId) {
 
-      next: () => {
+      this.produtoService.atualizar(
+        this.produtoId,
+        formData
+      ).subscribe({
+    
+        next: () => {
+    
+          alert('Produto atualizado com sucesso! ✅');
+    
+          this.router.navigate(['/admin/dashboard']);
+    
+        },
+    
+        error: (err) => {
+    
+          console.error(err);
+    
+          alert('Erro ao atualizar produto.');
+    
+        }
+    
+      });
+    
+    } else {
+    
+      this.produtoService.cadastrar(formData).subscribe({
+    
+        next: () => {
+    
+          alert('Produto cadastrado com sucesso! ✅');
+    
+          this.router.navigate(['/admin/dashboard']);
+    
+        },
+    
+        error: (err) => {
+    
+          console.error(err);
+    
+          alert('Erro ao cadastrar produto.');
+    
+        }
+    
+      });
+    
+    }
 
-        alert('Produto cadastrado com sucesso! ✅');
+  }
 
-        this.router.navigate(['/admin/dashboard']);
+  ngOnInit(): void {
 
-      },
-
-      error: (err) => {
-
-        console.error(err);
-
-        alert('Erro ao cadastrar produto. ');
-
-      }
-
-    });
-
+    const id = this.route.snapshot.paramMap.get('id');
+  
+    if (id) {
+  
+      this.produtoId = Number(id);
+  
+      this.produtoService.getById(this.produtoId).subscribe({
+  
+        next: (res) => {
+  
+          const produto = res.data;
+  
+          this.produtoForm.patchValue({
+  
+            name: produto.name,
+            categoryId: produto.categoryId,
+            brand: produto.brand,
+            description: produto.description,
+            price: produto.price,
+            stockQuantity: produto.stockQuantity,
+            lowStockThreshold: produto.lowStockThreshold,
+            sku: produto.sku
+  
+          });
+  
+        },
+  
+        error: (err) => {
+          console.error(err);
+        }
+  
+      });
+  
+    }
+  
   }
 
 }

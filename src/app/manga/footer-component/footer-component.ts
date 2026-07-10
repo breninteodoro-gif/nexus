@@ -1,9 +1,12 @@
-import { Component } from '@angular/core';
-
+import { Component, inject } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { AuthService } from '../../core/services/auth.service';
 @Component({
   selector: 'app-footer-component',
-  imports: [],
+  imports: [RouterLink],
   templateUrl: './footer-component.html',
   styleUrl: './footer-component.css',
 })
-export class FooterComponent {}
+export class FooterComponent {
+  authService = inject(AuthService)
+}

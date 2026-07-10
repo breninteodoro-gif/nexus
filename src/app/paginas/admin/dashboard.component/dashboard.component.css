@@ -86,6 +86,11 @@
     min-width: 170px;
 }
 
+.grupo-botoes{
+    display: flex;
+    gap: 10px;
+}
+
 .bnt-del{
     padding: 10px 25px;
     border: none;
@@ -97,7 +102,22 @@
     transition: .2s;
 }
 
+.btn-editar {
+    padding: 10px 25px;
+    border: none;
+    border-radius: 999px;
+    background: var(--cor-secundaria);
+    color: black;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .2s;
+}
+
 .bnt-del:hover{
+    transform: scale(1.05);
+}
+
+.btn-editar:hover{
     transform: scale(1.05);
 }
 

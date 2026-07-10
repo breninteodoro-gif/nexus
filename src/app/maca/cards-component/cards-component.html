@@ -1,35 +1,33 @@
-    <div class="artigos-card">
-        <article class="artigos-card destaque">
+<div class="prod">
 
-            <!-- Produto 1 -->
-
-            <div class="artigos-card-imagem">
-                <img src="/tv32.webp" alt="">
-                
-            </div>
-            <div class="artigos-card-corpo">
-                <span class=" badge badge-dourado"><i class="fab fa-html5">TVs</i></span>
-                <h2 class="artigos-card-titulo"> Smart TV 32" Philco Roku TV Dolby Audio HDR10 P32CRB</h2>
-                <p class="artigos-card-texto texto-3-linhas">A Smart TV Philco 32" Roku P32CRB entrega uma experiência completa para quem busca qualidade de imagem, som potente e facilidade de uso. Com tecnologia HDR10, a TV utiliza inteligência artificial para aprimorar brilho, contraste e cores, proporcionando imagens mais realistas e imersivas. O áudio também se destaca. São 20W RMS distribuídos em dois alto-falantes de 10W, combinados com Dolby Audio para oferecer som mais limpo, forte e envolvente. Ideal para filmes, séries e conteúdos musicais. O sistema operacional Roku TV torna a navegação simples e intuitiva. Por meio da Roku Store, é possível acessar facilmente aplicativos como Netflix, Prime Video, Disney+, YouTube e Apple TV, todos organizados de maneira prática e inteligente. A TV também permite controle pelo smartphone por meio do aplicativo Roku App, que substitui o controle remoto e oferece ainda mais praticidade no dia a dia. A conectividade é outro ponto forte. A P32CRB conta com Wi-Fi Dual Band (2.4GHz e 5GHz), garantindo desempenho estável para streaming, além de conexões físicas como 2 HDMI 1.4 (sendo 1 ARC), 1 USB 2.0, entrada LAN, RF para TV aberta e saída óptica digital. O design slim traz elegância para qualquer ambiente, com acabamento Space Gray e construção moderna que deixa o conjunto visual mais leve e sofisticado. [99323127 | PDF] A tela HD de 32" oferece excelente nitidez para uso cotidiano, com painel DLED, brilho de 245 nits e amplo ângulo de visão de 170° × 170°, mantendo a qualidade mesmo quando vista de diferentes posições. Com processador Quad-Core, compatibilidade com Alexa, Google Assistente e espelhamento via Miracast, a Smart TV Philco 32" Roku P32CRB reúne desempenho, praticidade e versatilidade para uma experiência completa.</p>
-                <div class="artigos-card-rodape">
-                    <a href="#" class="artigos-card-link">R$1669,99  <i class="fas fa-arrow-ring"></i></a>
-                </div>
-            </div> 
-            
-        </article>
-
-        <article>
-         <!-- Produto 2 -->
-         <div class="artigos-card-imagem">
-            <img src="https://thfvnext.bing.com/th/id/OIP.UUZWxBfc0lMa8MHBGN92XgHaE7?w=238&h=183&c=7&r=0&o=7&cb=thfvnextfalcon2&pid=1.7&rm=3" alt="">
+    @for (produto of produtos(); track produto.id) {
+  
+      <div class="produto-card">
+  
+        <img [src]="produto.image_url" alt="{{ produto.name }}">
+  
+        <div class="produto-info">
+  
+          <h2>{{ produto.name }}</h2>
+  
+          <div class="marca">
+            {{ produto.brand }}
+          </div>
+  
+          <p class="descricao">{{ produto.description }}</p>
+  
+          <div class="preco">
+            R$ {{ produto.price }}
+          </div>
+  
+          <button class="botao">
+            Comprar
+          </button>
+  
         </div>
-        <div class="artigos-card-corpo">
-            <span class=" badge badge-dourado"><i class="fab fa-html5">Smartphones</i></span>
-            <h2 class="artigos-card-titulo"> Moto g15</h2>
-            <p class="artigos-card-texto texto-3-linhas"> celular de qualidade duvidosa</p>
-            <div class="artigos-card-rodape">
-                <a href="#" class="artigos-card-link">R$1499,79  <i class="fas fa-arrow-ring"></i></a>
-            </div>
-        </div>   
-    </article>
-</div>
+  
+      </div>
+  
+    }
+  
+  </div>

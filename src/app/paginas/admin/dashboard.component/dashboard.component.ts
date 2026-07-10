@@ -1,5 +1,5 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
-import { RouterLink } from "@angular/router";
+import { Router , RouterLink } from "@angular/router";
 import { ArtigoService } from '../../../core/services/artigo.service';
 import { ProdutoService } from '../../../core/services/produto.service';
 
@@ -11,7 +11,7 @@ import { ProdutoService } from '../../../core/services/produto.service';
   styleUrl: './dashboard.component.css',
 })
 export class DashboardComponent implements OnInit{
-
+  router = inject(Router);
   produtoService = inject(ProdutoService)
 
   produtos = signal<any[]>([])
@@ -48,6 +48,8 @@ export class DashboardComponent implements OnInit{
     })
   }
 
-  atualizarProduto(id: any) {}
+  atualizarProduto(id: any): void {
+    this.router.navigate(['/admin/cadastro-produto', id]);
+  }
 }
 
